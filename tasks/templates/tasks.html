@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 pb-3 border-bottom gap-3" style="border-color: var(--hv-border) !important;">
+                <div>
+                    <p class="text-uppercase small fw-bold mb-1" style="color: var(--hv-crimson); letter-spacing: 0.8px;">tareas81</p>
+                    <h1 class="h2 fw-bold mb-0">{{tipopagina}}</h1>
+                </div>
+                <a href="/tasks/create/" class="btn btn-hv-primary px-4 py-2 fw-semibold">
+                    New Task
+                </a>
+            </div>
+
+            <div class="list-group list-group-flush">
+                {% for task in tasks %}
+                    <a class="list-group-item list-group-item-action task-row-card {% if task.important %}task-priority{% endif %} p-4" href="{% url 'task_detail' task.id %}">
+                        <header class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                {% if task.important %}
+                                    <h2 class="h5 fw-bold mb-0" style="color: var(--hv-crimson);">
+                                        {{task.title}}
+                                    </h2>
+                                    <span class="badge text-uppercase" style="background-color: var(--hv-crimson); color: #fff; border-radius: 2px;">
+                                        Importante
+                                    </span>
+                                {% else %}
+                                    <h2 class="h5 fw-bold mb-0">{{task.title}}</h2>
+                                {% endif %}
+                            </div>
+
+                            <span class="small fw-semibold" style="color: var(--hv-muted);">
+                                {{task.user.username}}
+                            </span>
+                        </header>
+
+                        {% if task.description %}
+                            <p class="mb-3" style="color: var(--hv-muted);">{{task.description}}</p>
+                        {% endif %}
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center small pt-2 border-top" style="color: var(--hv-muted); border-color: #ECE7DE !important;">
+                            <span>
+                                {% if task.important %}
+                                    Prioridad alta
+                                {% else %}
+                                    Prioridad normal
+                                {% endif %}
+                            </span>
+
+                            {% if task.datecompleted %}
+                                <span class="fw-semibold" style="color: var(--hv-ink);">
+                                    Completada: {{task.datecompleted|date:'M j Y:i'}}
+                                </span>
+                            {% endif %}
+                        </div>
+                    </a>
+                {% empty %}
+                    <div class="card card-hv p-5 text-center animate__animated animate__fadeIn">
+                        <h3 class="h5 fw-bold mb-2">No hay registros en esta sección</h3>
+                        <p class="small mb-4" style="color: var(--hv-muted);">Cree una nueva tarea para comenzar el seguimiento en tareas81.</p>
+                        <div>
+                            <a href="/tasks/create/" class="btn btn-hv-primary btn-sm px-4 py-2 fw-semibold">Create Task</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tareas81 | Aula Virtual de Tareas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --mdl-primary: #0F6CBF;
+            --mdl-primary-dark: #0A4F8C;
+            --mdl-accent: #F98012;
+            --mdl-bg: #F2F4F7;
+            --mdl-surface: #FFFFFF;
+            --mdl-border: #DEE2E6;
+            --mdl-text: #1D2125;
+            --mdl-muted: #5C6670;
+        }
+
+        body {
+            background-color: var(--mdl-bg);
+            color: var(--mdl-text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Barra superior limpia estilo Moodle */
+        .navbar-moodle {
+            background-color: var(--mdl-surface);
+            border-bottom: 1px solid var(--mdl-border);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--mdl-text) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .brand-badge-mdl {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            background-color: var(--mdl-accent);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .nav-link {
+            color: var(--mdl-text) !important;
+            font-weight: 500;
+            font-size: 0.93rem;
+            padding: 0.5rem 0.85rem !important;
+            border-radius: 6px;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-link:hover {
+            background-color: #EBF3FA;
+            color: var(--mdl-primary) !important;
+        }
+
+        .btn-mdl-primary {
+            background-color: var(--mdl-primary);
+            border: 1px solid var(--mdl-primary);
+            color: #FFFFFF;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .btn-mdl-primary:hover {
+            background-color: var(--mdl-primary-dark);
+            border-color: var(--mdl-primary-dark);
+            color: #FFFFFF;
+        }
+
+        .btn-mdl-outline {
+            background-color: #FFFFFF;
+            border: 1px solid var(--mdl-border);
+            color: var(--mdl-text);
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .btn-mdl-outline:hover {
+            background-color: #F8F9FA;
+            border-color: #ADB5BD;
+            color: var(--mdl-text);
+        }
+
+        /* Bloques y tarjetas tipo Moodle */
+        .mdl-card {
+            background-color: var(--mdl-surface);
+            border: 1px solid var(--mdl-border);
+            border-radius: 8px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        .mdl-block-header {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--mdl-muted);
+            padding-bottom: 0.65rem;
+            margin-bottom: 0.85rem;
+            border-bottom: 1px solid var(--mdl-border);
+        }
+
+        /* Formularios Django */
+        .django-form p {
+            margin-bottom: 1rem;
+        }
+
+        .django-form label {
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            color: var(--mdl-text);
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        .django-form input[type="text"],
+        .django-form textarea,
+        .django-form select {
+            width: 100%;
+            padding: 0.55rem 0.75rem;
+            border: 1px solid #CED4DA;
+            border-radius: 6px;
+            background-color: #FFFFFF;
+            color: var(--mdl-text);
+        }
+
+        .django-form input[type="text"]:focus,
+        .django-form textarea:focus,
+        .django-form select:focus {
+            outline: none;
+            border-color: var(--mdl-primary);
+            box-shadow: 0 0 0 0.18rem rgba(15, 108, 191, 0.16);
+        }
+
+        .django-form input[type="checkbox"] {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 0.45rem;
+            vertical-align: middle;
+            accent-color: var(--mdl-primary);
+        }
+
+        /* Ítems de tareas tipo actividad Moodle */
+        .task-row-card {
+            background-color: var(--mdl-surface);
+            border: 1px solid var(--mdl-border);
+            border-left: 4px solid var(--mdl-primary);
+            border-radius: 8px !important;
+            margin-bottom: 0.75rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .task-row-card.task-priority {
+            border-left-color: var(--mdl-accent);
+        }
+
+        .task-row-card:hover {
+            border-color: var(--mdl-primary);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .footer-mdl {
+            background-color: var(--mdl-surface);
+            border-top: 1px solid var(--mdl-border);
+            color: var(--mdl-muted);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light navbar-moodle py-2 sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <span class="brand-badge-mdl"><i class="bi bi-mortarboard-fill"></i></span>
+            <span>tareas81</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Área personal</a>
+                </li>
+
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'tasks' %}">Mis tareas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'tasks_completed' %}">Completadas</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-mdl-primary btn-sm px-3 py-1" href="/tasks/create/">
+                            <i class="bi bi-plus-lg me-1"></i>Nueva tarea
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-danger" href="/logout">Cerrar sesión</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/signin">Acceder</a>
+                    </li>
+                    <li class="nav-item ms-lg-1">
+                        <a class="btn btn-mdl-primary btn-sm px-3 py-1" href="/signup">
+                            Registrarse
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="flex-grow-1">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<footer class="footer-mdl text-center py-3 mt-5 small">
+    <div class="container">
+        <span>tareas81 &middot; Plataforma de Gestión de Actividades</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+</html>
