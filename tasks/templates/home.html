@@ -1,100 +1,200 @@
 {% extends 'base.html' %}
 {% block content %}
-<main class="container py-4">
-    <!-- Encabezado de página estilo Moodle -->
-    <div class="mb-4">
-        {% if user.is_authenticated %}
-            <h1 class="h3 fw-bold mb-1">¡Hola, {{ user.username }}! 👋</h1>
-            <p class="text-muted small mb-0">Área personal &middot; Resumen de tus actividades en tareas81</p>
-        {% else %}
-            <h1 class="h3 fw-bold mb-1">Bienvenido a tareas81</h1>
-            <p class="text-muted small mb-0">Entorno minimalista para organizar entregas, pendientes y prioridades</p>
-        {% endif %}
+<main class="container py-4 py-md-5">
+    <!-- Bloque de frase motivacional para estudiantes -->
+    <div class="quote-banner p-3 p-md-4 mb-4 shadow-sm animate__animated animate__fadeInDown">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div class="d-flex align-items-start gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 mt-1"
+                     style="width: 38px; height: 38px; background-color: var(--acad-navy); color: #D4AF37;">
+                    <i class="bi bi-quote fs-5"></i>
+                </div>
+                <div>
+                    <div class="text-uppercase fw-bold small mb-1" style="color: var(--acad-gold); letter-spacing: 0.06em;">
+                        Inspiración Académica del Día
+                    </div>
+                    <p id="student-quote-text" class="font-academic fst-italic fs-5 mb-1 text-dark">
+                        "La disciplina es el puente entre tus metas académicas y tus logros reales."
+                    </p>
+                    <small id="student-quote-author" class="text-muted fw-medium">— Enfoque Estudiantil &middot; tareas81</small>
+                </div>
+            </div>
+
+            <button type="button" id="next-quote-btn" class="btn btn-acad-outline btn-sm px-3 py-2 flex-shrink-0">
+                <i class="bi bi-arrow-repeat me-1"></i>Nueva frase
+            </button>
+        </div>
     </div>
 
     <div class="row g-4">
-        <!-- Columna principal (Vista general) -->
+        <!-- Panel principal -->
         <div class="col-lg-8">
-            <section class="mdl-card p-4">
-                <div class="mdl-block-header">Vista general</div>
+            <section class="card-academic p-4 p-md-5 h-100 animate__animated animate__fadeInUp">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <span class="badge text-uppercase px-2 py-1" style="background-color: var(--acad-navy); color: #F8FAFC; letter-spacing: 0.05em;">
+                        Portal Estudiantil
+                    </span>
+                    <span class="small text-muted">Gestión de entregas y prioridades</span>
+                </div>
 
                 {% if user.is_authenticated %}
-                    <p class="mb-4" style="color: var(--mdl-muted);">
-                        Desde aquí puedes consultar tus tareas pendientes, registrar nuevas actividades o revisar el historial de entregas completadas.
+                    <h1 class="display-6 fw-bold mb-3">
+                        Bienvenido de nuevo, <span style="color: var(--acad-gold);">{{ user.username }}</span>
+                    </h1>
+                    <p class="lead mb-4" style="color: var(--acad-muted);">
+                        Organiza tus asignaciones pendientes, prioriza tus entregas críticas y mantén un registro claro de cada avance en tu semestre.
                     </p>
 
-                    <div class="row g-3">
-                        <div class="col-sm-6">
-                            <a href="{% url 'tasks' %}" class="text-decoration-none">
-                                <div class="p-3 border rounded-2 h-100 d-flex align-items-center gap-3 bg-white">
-                                    <div class="rounded-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; background-color: #EBF3FA; color: var(--mdl-primary);">
-                                        <i class="bi bi-list-check fs-5"></i>
-                                    </div>
-                                    <div>
-                                        <div class="fw-semibold text-dark">Tareas pendientes</div>
-                                        <div class="small text-muted">Ver actividades activas</div>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <a href="{% url 'tasks' %}" class="btn btn-acad-primary px-4 py-2">
+                            <i class="bi bi-list-check me-2"></i>Ver tareas pendientes
+                        </a>
+                        <a href="/tasks/create/" class="btn btn-acad-outline px-4 py-2">
+                            <i class="bi bi-plus-circle me-2"></i>Registrar nueva tarea
+                        </a>
+                    </div>
 
-                        <div class="col-sm-6">
-                            <a href="{% url 'tasks_completed' %}" class="text-decoration-none">
-                                <div class="p-3 border rounded-2 h-100 d-flex align-items-center gap-3 bg-white">
-                                    <div class="rounded-2 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; background-color: #E8F5E9; color: #2E7D32;">
-                                        <i class="bi bi-check2-circle fs-5"></i>
-                                    </div>
-                                    <div>
-                                        <div class="fw-semibold text-dark">Tareas completadas</div>
-                                        <div class="small text-muted">Consultar historial</div>
-                                    </div>
-                                </div>
-                            </a>
+                    <div class="row g-3 pt-3 border-top">
+                        <div class="col-sm-4">
+                            <div class="p-3 rounded-2 border bg-light">
+                                <div class="small text-muted fw-semibold">Paso 1</div>
+                                <div class="fw-bold text-dark">Planifica</div>
+                                <div class="small text-muted">Registra cada entrega</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="p-3 rounded-2 border bg-light">
+                                <div class="small text-muted fw-semibold">Paso 2</div>
+                                <div class="fw-bold text-dark">Prioriza</div>
+                                <div class="small text-muted">Marca lo importante</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="p-3 rounded-2 border bg-light">
+                                <div class="small text-muted fw-semibold">Paso 3</div>
+                                <div class="fw-bold text-dark">Completa</div>
+                                <div class="small text-muted">Cierra cada objetivo</div>
+                            </div>
                         </div>
                     </div>
                 {% else %}
-                    <p class="mb-4" style="color: var(--mdl-muted);">
-                        Inicia sesión con tu cuenta o regístrate para administrar tus actividades académicas y personales de forma ordenada.
+                    <h1 class="display-6 fw-bold mb-3">
+                        Bienvenido a <span style="color: var(--acad-gold);">tareas81</span>
+                    </h1>
+                    <p class="lead mb-4" style="color: var(--acad-muted);">
+                        Un espacio académico diseñado para estudiantes que buscan claridad, orden y constancia en el seguimiento de sus actividades diarias.
                     </p>
 
-                    <div class="d-flex flex-wrap gap-2">
-                        <a href="/signin/" class="btn btn-mdl-primary px-4 py-2">
-                            <i class="bi bi-box-arrow-in-right me-1"></i>Acceder
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <a href="/signup/" class="btn btn-acad-primary px-4 py-2">
+                            <i class="bi bi-person-plus me-2"></i>Crear cuenta estudiantil
                         </a>
-                        <a href="/signup/" class="btn btn-mdl-outline px-4 py-2">
-                            <i class="bi bi-person-plus me-1"></i>Crear cuenta nueva
+                        <a href="/signin/" class="btn btn-acad-outline px-4 py-2">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar sesión
                         </a>
+                    </div>
+
+                    <div class="row g-3 pt-3 border-top">
+                        <div class="col-sm-4">
+                            <div class="p-3 rounded-2 border bg-light">
+                                <i class="bi bi-shield-check text-primary fs-5 mb-1 d-block"></i>
+                                <div class="fw-semibold small">Cuenta individual</div>
+                                <div class="small text-muted">Tus tareas privadas</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="p-3 rounded-2 border bg-light">
+                                <i class="bi bi-star-fill text-warning fs-5 mb-1 d-block"></i>
+                                <div class="fw-semibold small">Prioridades claras</div>
+                                <div class="small text-muted">Destaca lo urgente</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="p-3 rounded-2 border bg-light">
+                                <i class="bi bi-clock-history text-success fs-5 mb-1 d-block"></i>
+                                <div class="fw-semibold small">Historial exacto</div>
+                                <div class="small text-muted">Fecha y hora de cierre</div>
+                            </div>
+                        </div>
                     </div>
                 {% endif %}
             </section>
         </div>
 
-        <!-- Columna lateral (Bloque de navegación / estado estilo Moodle) -->
+        <!-- Columna lateral de navegación -->
         <div class="col-lg-4">
-            <aside class="mdl-card p-4">
-                <div class="mdl-block-header">Accesos rápidos</div>
+            <aside class="card-academic p-4 h-100 animate__animated animate__fadeInUp" style="animation-delay: 0.12s;">
+                <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+                    <span class="text-uppercase fw-bold small" style="color: var(--acad-navy); letter-spacing: 0.05em;">
+                        <i class="bi bi-compass me-1" style="color: var(--acad-gold);"></i>Panel de Control
+                    </span>
+                </div>
 
                 {% if user.is_authenticated %}
-                    <div class="d-grid gap-2">
-                        <a href="/tasks/create/" class="btn btn-mdl-primary text-start py-2 px-3">
-                            <i class="bi bi-plus-circle me-2"></i>Agregar nueva tarea
+                    <div class="d-grid gap-2 mb-4">
+                        <a href="{% url 'tasks' %}" class="btn bg-white border text-start py-2 px-3 rounded-2 fw-medium quick-nav-card">
+                            <i class="bi bi-hourglass-split me-2 text-primary"></i>Tareas pendientes
                         </a>
-                        <a href="{% url 'tasks' %}" class="btn btn-mdl-outline text-start py-2 px-3">
-                            <i class="bi bi-clock me-2 text-primary"></i>Pendientes
+                        <a href="{% url 'tasks_completed' %}" class="btn bg-white border text-start py-2 px-3 rounded-2 fw-medium quick-nav-card">
+                            <i class="bi bi-check2-all me-2 text-success"></i>Tareas completadas
                         </a>
-                        <a href="{% url 'tasks_completed' %}" class="btn btn-mdl-outline text-start py-2 px-3">
-                            <i class="bi bi-check-square me-2 text-success"></i>Completadas
+                        <a href="/tasks/create/" class="btn bg-white border text-start py-2 px-3 rounded-2 fw-medium quick-nav-card">
+                            <i class="bi bi-plus-square me-2" style="color: var(--acad-gold);"></i>Nueva tarea
                         </a>
                     </div>
                 {% else %}
-                    <ul class="list-unstyled small mb-0" style="color: var(--mdl-muted);">
-                        <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i>Gestión individual por usuario</li>
-                        <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i>Marcado de tareas prioritarias</li>
-                        <li class="mb-0"><i class="bi bi-check2 text-primary me-2"></i>Seguimiento de fechas de entrega</li>
-                    </ul>
+                    <div class="p-3 rounded-2 mb-3" style="background-color: #F8FAFC; border: 1px solid var(--acad-border);">
+                        <p class="small mb-2 fw-semibold text-dark">¿Eres estudiante?</p>
+                        <p class="small text-muted mb-0">
+                            Regístrate en segundos para centralizar tus deberes, proyectos y recordatorios en un solo lugar.
+                        </p>
+                    </div>
                 {% endif %}
+
+                <div class="mt-auto pt-3 border-top small text-muted">
+                    <div class="fw-semibold text-dark mb-1">Consejo de estudio:</div>
+                    Divide cada proyecto grande en tareas concretas de 30 a 45 minutos y márcalas al terminar.
+                </div>
             </aside>
         </div>
     </div>
 </main>
+
+<script>
+    (function () {
+        const quotes = [
+            { text: "La disciplina es el puente entre tus metas académicas y tus logros reales.", author: "Jim Rohn" },
+            { text: "El éxito es la suma de pequeños esfuerzos repetidos día tras día.", author: "Robert Collier" },
+            { text: "No tienes que ser brillante para empezar, pero tienes que empezar para llegar a serlo.", author: "Zig Ziglar" },
+            { text: "Cada página leída y cada tarea completada te acerca un paso más a tu título.", author: "Comunidad tareas81" },
+            { text: "La constancia vence lo que la dicha no alcanza; avanza hoy un poco más.", author: "Dicho académico" },
+            { text: "El futuro pertenece a quienes se preparan hoy con enfoque y perseverancia.", author: "Malcolm X" }
+        ];
+
+        const quoteEl = document.getElementById("student-quote-text");
+        const authorEl = document.getElementById("student-quote-author");
+        const btnEl = document.getElementById("next-quote-btn");
+        let index = Math.floor(Math.random() * quotes.length);
+
+        function showQuote(i) {
+            if (!quoteEl || !authorEl) return;
+            quoteEl.style.opacity = "0";
+            setTimeout(() => {
+                quoteEl.textContent = `"${quotes[i].text}"`;
+                authorEl.textContent = `— ${quotes[i].author}`;
+                quoteEl.style.transition = "opacity 0.3s ease";
+                quoteEl.style.opacity = "1";
+            }, 150);
+        }
+
+        showQuote(index);
+
+        if (btnEl) {
+            btnEl.addEventListener("click", () => {
+                index = (index + 1) % quotes.length;
+                showQuote(index);
+            });
+        }
+    })();
+</script>
 {% endblock %}

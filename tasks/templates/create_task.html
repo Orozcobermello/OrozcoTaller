@@ -3,27 +3,29 @@
 <main class="container py-5">
     <div class="row justify-content-center">
         <div class="col-md-7 col-lg-5">
-            <form action="/tasks/create/" method="POST" class="card card-hv p-4 p-md-5 django-form animate__animated animate__fadeIn">
-                <div class="mb-4 pb-2 border-bottom" style="border-color: var(--hv-border) !important;">
-                    <p class="text-uppercase small fw-bold mb-1" style="color: var(--hv-crimson); letter-spacing: 0.8px;">Registro</p>
-                    <h1 class="h3 fw-bold mb-0">Create Task</h1>
+            <form action="/tasks/create/" method="POST" class="card-academic p-4 p-md-5 django-form animate__animated animate__fadeInUp">
+                <div class="mb-4 pb-3 border-bottom">
+                    <span class="text-uppercase small fw-bold" style="color: var(--acad-gold); letter-spacing: 0.06em;">
+                        Registro de Actividad
+                    </span>
+                    <h1 class="h3 fw-bold mb-0">Nueva tarea</h1>
                 </div>
 
                 {% if error %}
-                    <div class="alert alert-danger py-2 px-3 small" style="border-radius: 2px;" role="alert">
-                        {{error}}
+                    <div class="alert alert-danger py-2 px-3 small" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-1"></i>{{error}}
                     </div>
                 {% endif %}
 
                 {% csrf_token %}
                 {{form.as_p}}
 
-                <div class="d-flex gap-2 mt-3">
-                    <button type="submit" class="btn btn-hv-primary px-4 py-2 fw-semibold flex-grow-1">
-                        Save
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-acad-primary px-4 py-2 flex-grow-1">
+                        <i class="bi bi-check2 me-1"></i>Guardar tarea
                     </button>
-                    <a href="{% url 'tasks' %}" class="btn btn-hv-outline px-4 py-2 fw-semibold">
-                        Cancel
+                    <a href="{% url 'tasks' %}" class="btn btn-acad-outline px-4 py-2">
+                        Cancelar
                     </a>
                 </div>
             </form>
