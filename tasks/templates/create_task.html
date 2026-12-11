@@ -2,17 +2,17 @@
 {% block content %}
 <main class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-md-7 col-lg-5">
-            <form action="/tasks/create/" method="POST" class="card-academic p-4 p-md-5 django-form animate__animated animate__fadeInUp">
+        <div class="col-md-8 col-lg-6">
+            <form action="/tasks/create/" method="POST" class="ws-panel p-4 p-md-5 django-form animate__animated animate__fadeInUp">
                 <div class="mb-4 pb-3 border-bottom">
-                    <span class="text-uppercase small fw-bold" style="color: var(--acad-gold); letter-spacing: 0.06em;">
-                        Registro de Actividad
+                    <span class="badge rounded-pill px-3 py-1 mb-2" style="background-color: var(--ws-emerald-soft); color: var(--ws-forest);">
+                        Nueva actividad
                     </span>
-                    <h1 class="h3 fw-bold mb-0">Nueva tarea</h1>
+                    <h1 class="h3 fw-bold mb-0">Crear tarea</h1>
                 </div>
 
                 {% if error %}
-                    <div class="alert alert-danger py-2 px-3 small" role="alert">
+                    <div class="alert alert-danger py-2 px-3 small rounded-3" role="alert">
                         <i class="bi bi-exclamation-triangle-fill me-1"></i>{{error}}
                     </div>
                 {% endif %}
@@ -21,10 +21,10 @@
                 {{form.as_p}}
 
                 <div class="d-flex gap-2 mt-4">
-                    <button type="submit" class="btn btn-acad-primary px-4 py-2 flex-grow-1">
+                    <button type="submit" class="btn btn-ws-primary px-4 py-2 flex-grow-1">
                         <i class="bi bi-check2 me-1"></i>Guardar tarea
                     </button>
-                    <a href="{% url 'tasks' %}" class="btn btn-acad-outline px-4 py-2">
+                    <a href="{% url 'tasks' %}" class="btn btn-ws-outline px-4 py-2">
                         Cancelar
                     </a>
                 </div>

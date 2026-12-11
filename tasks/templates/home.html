@@ -1,198 +1,156 @@
 {% extends 'base.html' %}
 {% block content %}
-<main class="container py-4 py-md-5">
-    <!-- Bloque de frase motivacional para estudiantes -->
-    <div class="quote-banner p-3 p-md-4 mb-4 shadow-sm animate__animated animate__fadeInDown">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-            <div class="d-flex align-items-start gap-3">
-                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 mt-1"
-                     style="width: 38px; height: 38px; background-color: var(--acad-navy); color: #D4AF37;">
-                    <i class="bi bi-quote fs-5"></i>
-                </div>
-                <div>
-                    <div class="text-uppercase fw-bold small mb-1" style="color: var(--acad-gold); letter-spacing: 0.06em;">
-                        Inspiración Académica del Día
-                    </div>
-                    <p id="student-quote-text" class="font-academic fst-italic fs-5 mb-1 text-dark">
-                        "La disciplina es el puente entre tus metas académicas y tus logros reales."
-                    </p>
-                    <small id="student-quote-author" class="text-muted fw-medium">— Enfoque Estudiantil &middot; tareas81</small>
-                </div>
-            </div>
-
-            <button type="button" id="next-quote-btn" class="btn btn-acad-outline btn-sm px-3 py-2 flex-shrink-0">
-                <i class="bi bi-arrow-repeat me-1"></i>Nueva frase
-            </button>
-        </div>
-    </div>
-
-    <div class="row g-4">
-        <!-- Panel principal -->
-        <div class="col-lg-8">
-            <section class="card-academic p-4 p-md-5 h-100 animate__animated animate__fadeInUp">
-                <div class="d-flex align-items-center gap-2 mb-3">
-                    <span class="badge text-uppercase px-2 py-1" style="background-color: var(--acad-navy); color: #F8FAFC; letter-spacing: 0.05em;">
-                        Portal Estudiantil
-                    </span>
-                    <span class="small text-muted">Gestión de entregas y prioridades</span>
-                </div>
+<main class="container-fluid px-4 px-lg-5 py-4 py-lg-5" style="max-width: 1180px;">
+    <!-- Banner principal tipo Workspace -->
+    <section class="rounded-4 p-4 p-md-5 mb-4 text-white position-relative overflow-hidden animate__animated animate__fadeIn"
+             style="background: linear-gradient(125deg, #042F2E 0%, #065F46 65%, #047857 100%); box-shadow: 0 16px 36px rgba(4, 47, 46, 0.16);">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="badge rounded-pill px-3 py-2 mb-3 fw-semibold" style="background-color: rgba(52, 211, 153, 0.18); color: #A7F3D0;">
+                    <i class="bi bi-stars me-1"></i>Workspace Académico &middot; tareas81
+                </span>
 
                 {% if user.is_authenticated %}
-                    <h1 class="display-6 fw-bold mb-3">
-                        Bienvenido de nuevo, <span style="color: var(--acad-gold);">{{ user.username }}</span>
+                    <h1 class="display-5 fw-bold mb-3">
+                        ¡Bienvenido de nuevo, <span style="color: #6EE7B7;">{{ user.username }}</span>!
                     </h1>
-                    <p class="lead mb-4" style="color: var(--acad-muted);">
-                        Organiza tus asignaciones pendientes, prioriza tus entregas críticas y mantén un registro claro de cada avance en tu semestre.
+                    <p class="lead mb-4" style="color: rgba(255,255,255,0.86);">
+                        Tu tablero personal está listo. Organiza tus próximas entregas, destaca las prioridades de la semana y mantén tu ritmo de estudio.
                     </p>
-
-                    <div class="d-flex flex-wrap gap-2 mb-4">
-                        <a href="{% url 'tasks' %}" class="btn btn-acad-primary px-4 py-2">
-                            <i class="bi bi-list-check me-2"></i>Ver tareas pendientes
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{% url 'tasks' %}" class="btn side-cta-btn px-4 py-2">
+                            <i class="bi bi-kanban me-2"></i>Abrir tablero de pendientes
                         </a>
-                        <a href="/tasks/create/" class="btn btn-acad-outline px-4 py-2">
-                            <i class="bi bi-plus-circle me-2"></i>Registrar nueva tarea
+                        <a href="/tasks/create/" class="btn btn-outline-light px-4 py-2 rounded-3 fw-semibold">
+                            <i class="bi bi-plus-lg me-1"></i>Nueva tarea
                         </a>
-                    </div>
-
-                    <div class="row g-3 pt-3 border-top">
-                        <div class="col-sm-4">
-                            <div class="p-3 rounded-2 border bg-light">
-                                <div class="small text-muted fw-semibold">Paso 1</div>
-                                <div class="fw-bold text-dark">Planifica</div>
-                                <div class="small text-muted">Registra cada entrega</div>
-                            </div>
-                        </div>
-                        <div class="col-sm-4">
-                            <div class="p-3 rounded-2 border bg-light">
-                                <div class="small text-muted fw-semibold">Paso 2</div>
-                                <div class="fw-bold text-dark">Prioriza</div>
-                                <div class="small text-muted">Marca lo importante</div>
-                            </div>
-                        </div>
-                        <div class="col-sm-4">
-                            <div class="p-3 rounded-2 border bg-light">
-                                <div class="small text-muted fw-semibold">Paso 3</div>
-                                <div class="fw-bold text-dark">Completa</div>
-                                <div class="small text-muted">Cierra cada objetivo</div>
-                            </div>
-                        </div>
                     </div>
                 {% else %}
-                    <h1 class="display-6 fw-bold mb-3">
-                        Bienvenido a <span style="color: var(--acad-gold);">tareas81</span>
+                    <h1 class="display-5 fw-bold mb-3">
+                        Bienvenido a <span style="color: #6EE7B7;">tareas81</span>
                     </h1>
-                    <p class="lead mb-4" style="color: var(--acad-muted);">
-                        Un espacio académico diseñado para estudiantes que buscan claridad, orden y constancia en el seguimiento de sus actividades diarias.
+                    <p class="lead mb-4" style="color: rgba(255,255,255,0.86);">
+                        Una forma moderna, visual y ordenada de planificar tus tareas universitarias, proyectos y objetivos diarios sin distracciones.
                     </p>
-
-                    <div class="d-flex flex-wrap gap-2 mb-4">
-                        <a href="/signup/" class="btn btn-acad-primary px-4 py-2">
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="/signup/" class="btn side-cta-btn px-4 py-2">
                             <i class="bi bi-person-plus me-2"></i>Crear cuenta estudiantil
                         </a>
-                        <a href="/signin/" class="btn btn-acad-outline px-4 py-2">
-                            <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar sesión
+                        <a href="/signin/" class="btn btn-outline-light px-4 py-2 rounded-3 fw-semibold">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar sesión
                         </a>
                     </div>
-
-                    <div class="row g-3 pt-3 border-top">
-                        <div class="col-sm-4">
-                            <div class="p-3 rounded-2 border bg-light">
-                                <i class="bi bi-shield-check text-primary fs-5 mb-1 d-block"></i>
-                                <div class="fw-semibold small">Cuenta individual</div>
-                                <div class="small text-muted">Tus tareas privadas</div>
-                            </div>
-                        </div>
-                        <div class="col-sm-4">
-                            <div class="p-3 rounded-2 border bg-light">
-                                <i class="bi bi-star-fill text-warning fs-5 mb-1 d-block"></i>
-                                <div class="fw-semibold small">Prioridades claras</div>
-                                <div class="small text-muted">Destaca lo urgente</div>
-                            </div>
-                        </div>
-                        <div class="col-sm-4">
-                            <div class="p-3 rounded-2 border bg-light">
-                                <i class="bi bi-clock-history text-success fs-5 mb-1 d-block"></i>
-                                <div class="fw-semibold small">Historial exacto</div>
-                                <div class="small text-muted">Fecha y hora de cierre</div>
-                            </div>
-                        </div>
-                    </div>
                 {% endif %}
-            </section>
+            </div>
+
+            <!-- Tarjeta de frase motivacional integrada en el Hero -->
+            <div class="col-lg-4">
+                <div class="p-4 rounded-4" style="background-color: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.16);">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small text-uppercase fw-bold" style="color: #6EE7B7; letter-spacing: 0.06em;">
+                            <i class="bi bi-lightbulb me-1"></i>Motivación del día
+                        </span>
+                        <button type="button" id="refresh-quote" class="btn btn-sm text-white p-1" title="Cambiar frase">
+                            <i class="bi bi-arrow-clockwise"></i>
+                        </button>
+                    </div>
+                    <p id="quote-body" class="fst-italic mb-2 text-white" style="font-size: 1.02rem; line-height: 1.55;">
+                        "Pequeños avances cada día construyen grandes logros al final del semestre."
+                    </p>
+                    <small id="quote-credit" style="color: #A7F3D0;">— Comunidad tareas81</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarjetas de flujo de trabajo -->
+    <div class="row g-4 animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+        <div class="col-md-4">
+            <div class="ws-panel p-4 h-100">
+                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                     style="width: 44px; height: 44px; background-color: var(--ws-emerald-soft); color: var(--ws-forest);">
+                    <i class="bi bi-journal-plus fs-5"></i>
+                </div>
+                <h2 class="h5 fw-bold mb-2">1. Captura tus pendientes</h2>
+                <p class="small text-muted mb-3">
+                    Anota cada taller, lectura o examen en segundos con título y descripción detallada.
+                </p>
+                {% if user.is_authenticated %}
+                    <a href="/tasks/create/" class="small fw-bold text-decoration-none" style="color: var(--ws-forest);">
+                        Crear tarea ahora <i class="bi bi-arrow-right"></i>
+                    </a>
+                {% endif %}
+            </div>
         </div>
 
-        <!-- Columna lateral de navegación -->
-        <div class="col-lg-4">
-            <aside class="card-academic p-4 h-100 animate__animated animate__fadeInUp" style="animation-delay: 0.12s;">
-                <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
-                    <span class="text-uppercase fw-bold small" style="color: var(--acad-navy); letter-spacing: 0.05em;">
-                        <i class="bi bi-compass me-1" style="color: var(--acad-gold);"></i>Panel de Control
-                    </span>
+        <div class="col-md-4">
+            <div class="ws-panel p-4 h-100">
+                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                     style="width: 44px; height: 44px; background-color: var(--ws-amber-soft); color: var(--ws-amber);">
+                    <i class="bi bi-star-fill fs-5"></i>
                 </div>
-
+                <h2 class="h5 fw-bold mb-2">2. Destaca lo prioritario</h2>
+                <p class="small text-muted mb-3">
+                    Identifica visualmente las entregas urgentes para enfocar tu energía donde más importa.
+                </p>
                 {% if user.is_authenticated %}
-                    <div class="d-grid gap-2 mb-4">
-                        <a href="{% url 'tasks' %}" class="btn bg-white border text-start py-2 px-3 rounded-2 fw-medium quick-nav-card">
-                            <i class="bi bi-hourglass-split me-2 text-primary"></i>Tareas pendientes
-                        </a>
-                        <a href="{% url 'tasks_completed' %}" class="btn bg-white border text-start py-2 px-3 rounded-2 fw-medium quick-nav-card">
-                            <i class="bi bi-check2-all me-2 text-success"></i>Tareas completadas
-                        </a>
-                        <a href="/tasks/create/" class="btn bg-white border text-start py-2 px-3 rounded-2 fw-medium quick-nav-card">
-                            <i class="bi bi-plus-square me-2" style="color: var(--acad-gold);"></i>Nueva tarea
-                        </a>
-                    </div>
-                {% else %}
-                    <div class="p-3 rounded-2 mb-3" style="background-color: #F8FAFC; border: 1px solid var(--acad-border);">
-                        <p class="small mb-2 fw-semibold text-dark">¿Eres estudiante?</p>
-                        <p class="small text-muted mb-0">
-                            Regístrate en segundos para centralizar tus deberes, proyectos y recordatorios en un solo lugar.
-                        </p>
-                    </div>
+                    <a href="{% url 'tasks' %}" class="small fw-bold text-decoration-none" style="color: var(--ws-forest);">
+                        Revisar pendientes <i class="bi bi-arrow-right"></i>
+                    </a>
                 {% endif %}
+            </div>
+        </div>
 
-                <div class="mt-auto pt-3 border-top small text-muted">
-                    <div class="fw-semibold text-dark mb-1">Consejo de estudio:</div>
-                    Divide cada proyecto grande en tareas concretas de 30 a 45 minutos y márcalas al terminar.
+        <div class="col-md-4">
+            <div class="ws-panel p-4 h-100">
+                <div class="rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                     style="width: 44px; height: 44px; background-color: #E0F2FE; color: #0369A1;">
+                    <i class="bi bi-patch-check-fill fs-5"></i>
                 </div>
-            </aside>
+                <h2 class="h5 fw-bold mb-2">3. Cierra y registra avances</h2>
+                <p class="small text-muted mb-3">
+                    Marca cada actividad como completada y conserva fecha y hora exacta de cumplimiento.
+                </p>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'tasks_completed' %}" class="small fw-bold text-decoration-none" style="color: var(--ws-forest);">
+                        Ver completadas <i class="bi bi-arrow-right"></i>
+                    </a>
+                {% endif %}
+            </div>
         </div>
     </div>
 </main>
 
 <script>
     (function () {
-        const quotes = [
-            { text: "La disciplina es el puente entre tus metas académicas y tus logros reales.", author: "Jim Rohn" },
-            { text: "El éxito es la suma de pequeños esfuerzos repetidos día tras día.", author: "Robert Collier" },
-            { text: "No tienes que ser brillante para empezar, pero tienes que empezar para llegar a serlo.", author: "Zig Ziglar" },
-            { text: "Cada página leída y cada tarea completada te acerca un paso más a tu título.", author: "Comunidad tareas81" },
-            { text: "La constancia vence lo que la dicha no alcanza; avanza hoy un poco más.", author: "Dicho académico" },
-            { text: "El futuro pertenece a quienes se preparan hoy con enfoque y perseverancia.", author: "Malcolm X" }
+        const items = [
+            { q: "Pequeños avances cada día construyen grandes logros al final del semestre.", a: "Comunidad tareas81" },
+            { q: "La constancia en el estudio convierte metas difíciles en resultados naturales.", a: "Enfoque Académico" },
+            { q: "Organizar tu tiempo hoy te regala tranquilidad mañana.", a: "Hábitos de Éxito" },
+            { q: "Cada tarea que completas es una prueba de tu compromiso con tu futuro profesional.", a: "tareas81" },
+            { q: "No busques estudiar más horas sin rumbo; estudia con claridad y prioridad.", a: "Método Estudiantil" }
         ];
+        const bodyEl = document.getElementById("quote-body");
+        const creditEl = document.getElementById("quote-credit");
+        const btn = document.getElementById("refresh-quote");
+        let idx = Math.floor(Math.random() * items.length);
 
-        const quoteEl = document.getElementById("student-quote-text");
-        const authorEl = document.getElementById("student-quote-author");
-        const btnEl = document.getElementById("next-quote-btn");
-        let index = Math.floor(Math.random() * quotes.length);
-
-        function showQuote(i) {
-            if (!quoteEl || !authorEl) return;
-            quoteEl.style.opacity = "0";
+        function render(i) {
+            if (!bodyEl || !creditEl) return;
+            bodyEl.style.opacity = "0";
             setTimeout(() => {
-                quoteEl.textContent = `"${quotes[i].text}"`;
-                authorEl.textContent = `— ${quotes[i].author}`;
-                quoteEl.style.transition = "opacity 0.3s ease";
-                quoteEl.style.opacity = "1";
-            }, 150);
+                bodyEl.textContent = `"${items[i].q}"`;
+                creditEl.textContent = `— ${items[i].a}`;
+                bodyEl.style.transition = "opacity 0.28s ease";
+                bodyEl.style.opacity = "1";
+            }, 140);
         }
 
-        showQuote(index);
-
-        if (btnEl) {
-            btnEl.addEventListener("click", () => {
-                index = (index + 1) % quotes.length;
-                showQuote(index);
+        render(idx);
+        if (btn) {
+            btn.addEventListener("click", () => {
+                idx = (idx + 1) % items.length;
+                render(idx);
             });
         }
     })();
